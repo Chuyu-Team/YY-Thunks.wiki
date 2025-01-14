@@ -5,5 +5,5 @@
 * [Windows XP/Windows 2003](https://github.com/user-attachments/files/18408992/IDNMInstaller.zip)
 
 ### d3dcompiler_47.dll
-最初改DLL位于[KB4019990](https://www.catalog.update.microsoft.com/Search.aspx?q=KB4019990), 后来也出现在SDK内部`C:\Program Files (x86)\Windows Kits\10\Redist\D3D`。
+最初位于[KB4019990](https://www.catalog.update.microsoft.com/Search.aspx?q=KB4019990), 后来也出现在SDK中`C:\Program Files (x86)\Windows Kits\10\Redist\D3D`。
 * [Windows Vista](https://github.com/user-attachments/files/18408975/Direct3D-HLSL-Compiler.zip)
