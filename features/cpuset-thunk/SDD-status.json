@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "cpuset-thunk",
+  "featureDirectory": "E:\\YY\\YY-Thunks\\docs\\features\\cpuset-thunk",
+  "statusMarkdownFile": "SDD-status.md",
+  "riskLevel": "L3",
+  "riskRationale": "",
+  "workflowStateName": "Validating",
+  "blockReason": null,
+  "enabledSteps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "steps": {
+    "1": "completed",
+    "2": "completed",
+    "3": "completed",
+    "4": "completed",
+    "5": "completed",
+    "6": "completed",
+    "7": "completed",
+    "8": "completed",
+    "9": "completed",
+    "10": "completed",
+    "11": "completed",
+    "12": "completed",
+    "13": "completed",
+    "14": "completed",
+    "15": "completed",
+    "16": "completed",
+    "17": "completed",
+    "18": "completed",
+    "19": "skipped"
+  },
+  "skippedSteps": {
+    "19": "已检查 CONTRIBUTING.md（含 LastError 规范），本轮无新增编码/测试规范"
+  },
+  "revalidationRequiredSteps": [],
+  "gates": {
+    "G1": "pending",
+    "G2": "pending",
+    "G3": "passed"
+  },
+  "evidence": [
+    {
+      "type": "analysis",
+      "result": "passed",
+      "detail": "静态分析通过：/analyze + EnableCppCoreCheck 全量重建，0 error、571 warning（全部为既有告警，如 ntstatus.h 宏重定义、swscanf 建议）。CpuSet 段仅输出预期的 __WarningMessage__ 编译期提示，无高置信度安全告警。",
+      "recordedAt": "2026-11-05T12:23:36.1188207+00:00"
+    },
+    {
+      "type": "build",
+      "result": "passed",
+      "detail": "x64/x86 Release 构建成功（P0/P1-5 修复后）",
+      "recordedAt": "2026-11-18T12:28:04.5271432+00:00"
+    },
+    {
+      "type": "test",
+      "result": "passed",
+      "detail": "x64/x86 processthreads 各 78/78 通过",
+      "recordedAt": "2026-11-18T12:28:04.7307088+00:00"
+    },
+    {
+      "type": "static-analysis",
+      "result": "passed",
+      "detail": "新增代码段无告警（修复后复核）",
+      "recordedAt": "2026-11-18T12:28:04.9258353+00:00"
+    },
+    {
+      "type": "review",
+      "result": "passed",
+      "detail": "首轮4P0+P1-5修复复审成立，无必须修复项",
+      "recordedAt": "2026-11-18T12:28:05.1235302+00:00"
+    },
+    {
+      "type": "manual",
+      "result": "passed",
+      "detail": "用户确认人工验证完成",
+      "recordedAt": "2026-11-18T12:44:06.0175616+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "type": "implementation",
+      "path": "src/Thunks/api-ms-win-core-processthreads.hpp",
+      "version": "v2.0",
+      "recordedAt": "2026-11-05T12:24:14.8994957+00:00"
+    },
+    {
+      "type": "prd",
+      "path": "prd/PRD.md",
+      "version": "v1.1",
+      "recordedAt": "2026-11-06T07:54:32.3306935+00:00"
+    },
+    {
+      "type": "change",
+      "path": "docs/features/cpuset-thunk/changes/change-002-cross-arch-reject-and-multigroup.md",
+      "version": "v1.0",
+      "recordedAt": "2026-11-18T03:14:54.6067557+00:00"
+    },
+    {
+      "type": "test-plan",
+      "path": "docs/features/cpuset-thunk/testing/TESTPLAN.md",
+      "version": "v2.2",
+      "recordedAt": "2026-11-18T03:29:00.1130514+00:00"
+    },
+    {
+      "type": "architecture",
+      "path": "docs/features/cpuset-thunk/architecture/ARCH.md",
+      "version": "v2.2",
+      "recordedAt": "2026-11-18T04:04:42.3984261+00:00"
+    },
+    {
+      "type": "plan",
+      "path": "docs/features/cpuset-thunk/plan/PLAN.md",
+      "version": "v2.2",
+      "recordedAt": "2026-11-18T04:04:42.597883+00:00"
+    },
+    {
+      "type": "wiki",
+      "path": "ThunksList.md",
+      "version": null,
+      "recordedAt": "2026-11-18T07:33:56.9482938+00:00"
+    },
+    {
+      "type": "contributing",
+      "path": "CONTRIBUTING.md",
+      "version": null,
+      "recordedAt": "2026-11-18T07:49:38.2001136+00:00"
+    },
+    {
+      "type": "spec",
+      "path": "docs/features/cpuset-thunk/specs/SPEC.md",
+      "version": "v1.15",
+      "recordedAt": "2026-11-18T12:28:03.9170934+00:00"
+    },
+    {
+      "type": "test-case",
+      "path": "docs/features/cpuset-thunk/testing/TESTCASE.md",
+      "version": "v2.2",
+      "recordedAt": "2026-11-18T12:28:04.1253444+00:00"
+    },
+    {
+      "type": "review",
+      "path": "docs/features/cpuset-thunk/review/REVIEW-IMPLEMENTATION-2026-11-18-20-26-50.md",
+      "version": "v1.0",
+      "recordedAt": "2026-11-18T12:28:04.33294+00:00"
+    },
+    {
+      "type": "architecture-overview",
+      "path": "ARCHITECTURE.md",
+      "version": null,
+      "recordedAt": "2026-11-18T12:44:28.5739322+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-04",
+      "name": "移除 __CountAffinityMask 复用 internal::BitsCount",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "已完成：删除 Fallback::__CountAffinityMask，2 处改用 internal::BitsCount(static_cast<size_t>(...))，x86/x64 编译 EXIT=0",
+      "updatedAt": "2026-11-05T11:55:47.0595803+00:00"
+    },
+    {
+      "id": "T-19",
+      "name": "更新 ThunksList.md 5 条 CpuSet 条目",
+      "ownerStep": 7,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P1",
+      "needsRevalidation": false,
+      "detail": "已完成：精简至最长 160 字符，加 * 前缀，标注跨进程 Id 不一致与错误码差异",
+      "updatedAt": "2026-11-05T11:55:47.4117915+00:00"
+    },
+    {
+      "id": "T-26",
+      "name": "重写 SetProcessDefaultCpuSets",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "v1.12 完成",
+      "updatedAt": "2026-11-18T02:53:27.5114238+00:00"
+    },
+    {
+      "id": "T-27",
+      "name": "重写 GetProcessDefaultCpuSets",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "v1.12 完成",
+      "updatedAt": "2026-11-18T02:53:27.9059699+00:00"
+    },
+    {
+      "id": "T-28",
+      "name": "重写 SetThreadSelectedCpuSets",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "v1.12 完成",
+      "updatedAt": "2026-11-18T02:53:28.3054729+00:00"
+    },
+    {
+      "id": "T-29",
+      "name": "重写 GetThreadSelectedCpuSets",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "重新验证通过：代码未因缓存下沉/常量收敛而改变行为，双平台 75/75 通过",
+      "updatedAt": "2026-11-18T07:33:52.5514603+00:00"
+    },
+    {
+      "id": "T-30",
+      "name": "GetSystemCpuSetInformation 错误码透传",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "重新验证通过：代码未因缓存下沉/常量收敛而改变行为，双平台 75/75 通过",
+      "updatedAt": "2026-11-18T07:33:52.7463196+00:00"
+    },
+    {
+      "id": "T-31",
+      "name": "实现 TLS 回调",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-27"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "v1.12 完成",
+      "updatedAt": "2026-11-18T02:53:29.488299+00:00"
+    },
+    {
+      "id": "T-32",
+      "name": "位打包与 CpuSetBitsCount 单测",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "x64/x86 各 75/75 processthreads 通过；位打包往返、结构对齐、掩码为零归零均覆盖",
+      "updatedAt": "2026-11-18T07:50:03.64201+00:00"
+    },
+    {
+      "id": "T-33",
+      "name": "重写 GetProcessDefaultCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-27",
+        "T-32"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "x64/x86 各 75/75 processthreads 用例通过（含跨进程污染回归）",
+      "updatedAt": "2026-11-18T07:50:14.7086469+00:00"
+    },
+    {
+      "id": "T-34",
+      "name": "重写 SetProcessDefaultCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-26",
+        "T-32"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "x64/x86 各 75/75 processthreads 用例通过（含跨进程污染回归）",
+      "updatedAt": "2026-11-18T07:50:14.9297144+00:00"
+    },
+    {
+      "id": "T-35",
+      "name": "重写 GetThreadSelectedCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-29",
+        "T-32"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "x64/x86 各 75/75 processthreads 用例通过（含跨进程污染回归）",
+      "updatedAt": "2026-11-18T07:50:15.1424468+00:00"
+    },
+    {
+      "id": "T-36",
+      "name": "重写 SetThreadSelectedCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-28",
+        "T-32"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "x64/x86 各 75/75 processthreads 用例通过（含跨进程污染回归）",
+      "updatedAt": "2026-11-18T07:50:15.3686619+00:00"
+    },
+    {
+      "id": "T-37",
+      "name": "重写 GetSystemCpuSetInformation 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-30"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "GetSystemCpuSetInformation 多组枚举、长度探测、Flags 校验用例 x64/x86 通过",
+      "updatedAt": "2026-11-18T07:50:03.8567015+00:00"
+    },
+    {
+      "id": "T-38",
+      "name": "新增 TLS 回调测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-31"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "CpuSetThreadAttach 两用例（继承进程默认、无默认时不改动）x64/x86 通过",
+      "updatedAt": "2026-11-18T07:50:04.056092+00:00"
+    },
+    {
+      "id": "T-39",
+      "name": "改写既有 v1.7 语义用例",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-33",
+        "T-34",
+        "T-35",
+        "T-36",
+        "T-37",
+        "T-38"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "x64/x86 各 75/75 通过",
+      "updatedAt": "2026-11-18T07:50:25.9922743+00:00"
+    },
+    {
+      "id": "T-40",
+      "name": "新增跨 API 一致性测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-33",
+        "T-34",
+        "T-35",
+        "T-36"
+      ],
+      "priority": "P1",
+      "needsRevalidation": false,
+      "detail": "CpuSetCrossApi 4 用例 x64/x86 通过",
+      "updatedAt": "2026-11-18T07:50:26.388429+00:00"
+    },
+    {
+      "id": "T-41",
+      "name": "更新 ThunksList.md",
+      "ownerStep": 7,
+      "status": "NotStarted",
+      "dependsOnTaskIds": [],
+      "priority": "P1",
+      "needsRevalidation": false,
+      "detail": null,
+      "updatedAt": "2026-11-11T08:36:39.1005343+00:00"
+    },
+    {
+      "id": "T-42",
+      "name": "同步 ARCHITECTURE.md",
+      "ownerStep": 18,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P1",
+      "needsRevalidation": false,
+      "detail": "ARCHITECTURE.md 本 feature 条目 \uD83D\uDFE1→✅",
+      "updatedAt": "2026-11-18T12:44:32.1229896+00:00"
+    },
+    {
+      "id": "T-20",
+      "name": "扩展 YY_ThunksSharedData",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "重新验证通过：代码未因缓存下沉/常量收敛而改变行为，双平台 75/75 通过",
+      "updatedAt": "2026-11-18T07:33:52.1635718+00:00"
+    },
+    {
+      "id": "T-21",
+      "name": "实现位打包/解包",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-20"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "Mask 在前/Group 在后；无 align，static_assert 固化",
+      "updatedAt": "2026-11-18T02:53:19.4163198+00:00"
+    },
+    {
+      "id": "T-22",
+      "name": "实现原子读写",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-21"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "重新验证通过：代码未因缓存下沉/常量收敛而改变行为，双平台 75/75 通过",
+      "updatedAt": "2026-11-18T07:33:52.3599853+00:00"
+    },
+    {
+      "id": "T-23",
+      "name": "实现 CpuSetBitsCount",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "各调用点已用 internal::BitsCount，无本地实现",
+      "updatedAt": "2026-11-18T02:53:36.7135302+00:00"
+    },
+    {
+      "id": "T-24",
+      "name": "重写 Id 组掩码转换",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-23"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "TryGroupMaskFromCpuSetIds 撤销自建记忆化，直接调 ValidCpuSetMask；补齐跨组 Id 的有效性校验（丢弃前先校验）；x64/x86 双平台各 75/75 通过",
+      "updatedAt": "2026-11-18T07:33:43.8888703+00:00"
+    },
+    {
+      "id": "T-25",
+      "name": "实现跨进程映射打开",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-22"
+      ],
+      "priority": "P1",
+      "needsRevalidation": false,
+      "detail": "OpenSharedDataForProcess 已改用目标进程 _uProcessId 拼映射名（修复跨进程写到本进程的 P0）；回归测试「跨进程Set不得污染本进程记录」通过",
+      "updatedAt": "2026-11-18T07:33:48.1254219+00:00"
+    },
+    {
+      "id": "T-43",
+      "name": "ValidCpuSetMask 多组实现",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T-24"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "改为按组号缓存处理器数量（g_ProcessorCountCache[64]，值=数量+1），抽出 kMaxProcessorGroupCount 常量，删除匿名 namespace 改用 static；x64/x86 双平台各 75/75 通过",
+      "updatedAt": "2026-11-18T07:33:39.3959725+00:00"
+    }
+  ],
+  "removedTasks": [
+    {
+      "id": "T-01",
+      "name": "辅助层命名与结构规范化",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-02",
+        "T-03",
+        "T-05",
+        "T-09",
+        "T-10"
+      ],
+      "needsRevalidation": false,
+      "detail": "因重新规划待重新验证：R-016：修复 internal::BitsCount 的 popcnt(SSE4.2) 指令集依赖，避免老 CPU (P4/Athlon XP/Core 2) 上 #UD。需重跑实现与验证闭环。",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:53.5162084+00:00"
+    },
+    {
+      "id": "T-02",
+      "name": "修复 P0-1 GLPIEx 记录 Size 门槛",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-07",
+        "T-16"
+      ],
+      "needsRevalidation": false,
+      "detail": "已修复：使用 RTL_SIZEOF_THROUGH_FIELD(SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX, Processor) 作门槛",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:53.6797455+00:00"
+    },
+    {
+      "id": "T-03",
+      "name": "修复 P0-5 跨组错误码统一为 120",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-13",
+        "T-15"
+      ],
+      "needsRevalidation": false,
+      "detail": "已修复：跨组统一返回 ERROR_CALL_NOT_IMPLEMENTED(120)",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:53.8376606+00:00"
+    },
+    {
+      "id": "T-05",
+      "name": "修复 P0-2 两阶段查询语义",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-06",
+        "T-12",
+        "T-14"
+      ],
+      "needsRevalidation": false,
+      "detail": "已修复：严格对齐原生两阶段查询语义（空集合 TRUE+n=0；非空 FALSE+122+n=所需）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:53.998008+00:00"
+    },
+    {
+      "id": "T-06",
+      "name": "修复 P0-2b 清除语义",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-13",
+        "T-15"
+      ],
+      "needsRevalidation": false,
+      "detail": "已修复：Set*(h,ids,0) 与 Set*(h,NULL,0) 均为合法清除",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:54.1652909+00:00"
+    },
+    {
+      "id": "T-07",
+      "name": "修复 P0-3 Process 参数完全忽略",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-08",
+        "T-16"
+      ],
+      "needsRevalidation": false,
+      "detail": "已修复：GetSystemCpuSetInformation 完全忽略 _hProcess，不裁剪集合",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:54.3293568+00:00"
+    },
+    {
+      "id": "T-08",
+      "name": "修复 R-006 AllFlags 改为 0",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P1",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-16"
+      ],
+      "needsRevalidation": false,
+      "detail": "已修复：AllFlags 恒 0（原生实测 ALLOCATED=0）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:54.4906987+00:00"
+    },
+    {
+      "id": "T-09",
+      "name": "修复 R-005 版本守卫统一",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P1",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [],
+      "needsRevalidation": false,
+      "detail": "已修复：5 个 thunk 守卫统一为 < __WindowsNT10_10240",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:54.6626985+00:00"
+    },
+    {
+      "id": "T-10",
+      "name": "修复 R-009 SAL 标注",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P1",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [],
+      "needsRevalidation": false,
+      "detail": "已修复：SAL 标注改用 _Out_writes_to_opt_ 等",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:54.8247209+00:00"
+    },
+    {
+      "id": "T-11",
+      "name": "测试基础设施 守卫生效性自检",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-12",
+        "T-13",
+        "T-14",
+        "T-15",
+        "T-16"
+      ],
+      "needsRevalidation": false,
+      "detail": "单元测试已重写并全部通过（x64 50/50，x86 50/50）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:54.9889701+00:00"
+    },
+    {
+      "id": "T-12",
+      "name": "重写 GetProcessDefaultCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-17"
+      ],
+      "needsRevalidation": false,
+      "detail": "单元测试已重写并全部通过（x64 50/50，x86 50/50）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:55.1628148+00:00"
+    },
+    {
+      "id": "T-13",
+      "name": "重写 SetProcessDefaultCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-17"
+      ],
+      "needsRevalidation": false,
+      "detail": "单元测试已重写并全部通过（x64 50/50，x86 50/50）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:55.3275374+00:00"
+    },
+    {
+      "id": "T-14",
+      "name": "重写 GetThreadSelectedCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-17"
+      ],
+      "needsRevalidation": false,
+      "detail": "单元测试已重写并全部通过（x64 50/50，x86 50/50）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:55.4938459+00:00"
+    },
+    {
+      "id": "T-15",
+      "name": "重写 SetThreadSelectedCpuSets 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-17"
+      ],
+      "needsRevalidation": false,
+      "detail": "单元测试已重写并全部通过（x64 50/50，x86 50/50）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:55.6609706+00:00"
+    },
+    {
+      "id": "T-16",
+      "name": "重写 GetSystemCpuSetInformation 测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-17"
+      ],
+      "needsRevalidation": false,
+      "detail": "单元测试已重写并全部通过（x64 50/50，x86 50/50）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:55.8293662+00:00"
+    },
+    {
+      "id": "T-17",
+      "name": "新增跨 API 一致性测试",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P1",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [],
+      "needsRevalidation": false,
+      "detail": "单元测试已重写并全部通过（x64 50/50，x86 50/50）",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:55.999166+00:00"
+    },
+    {
+      "id": "T-18",
+      "name": "修正 vcxproj.filters 缩进",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P2",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [],
+      "needsRevalidation": false,
+      "detail": "已修正：vcxproj.filters 第 117 行缩进",
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:56.1704142+00:00"
+    },
+    {
+      "id": "T-20",
+      "name": "修复错误码偏离：跨组/位序越界统一为 ERROR_CPU_SET_INVALID(813)",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [],
+      "needsRevalidation": false,
+      "detail": null,
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:56.3416715+00:00"
+    },
+    {
+      "id": "T-21",
+      "name": "修复校验顺序：先 Id 后句柄",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-32"
+      ],
+      "needsRevalidation": false,
+      "detail": null,
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:56.5125742+00:00"
+    },
+    {
+      "id": "T-22",
+      "name": "补 ERROR_CPU_SET_INVALID 与校验顺序相关单测",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P1",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-26",
+        "T-27",
+        "T-31",
+        "T-32"
+      ],
+      "needsRevalidation": false,
+      "detail": null,
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:56.6841211+00:00"
+    },
+    {
+      "id": "T-23",
+      "name": "支持跨进程 SetThreadSelectedCpuSets",
+      "ownerStep": 14,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-32"
+      ],
+      "needsRevalidation": false,
+      "detail": null,
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:56.8561793+00:00"
+    },
+    {
+      "id": "T-24",
+      "name": "补跨进程单测",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [
+        "T-26",
+        "T-27",
+        "T-28",
+        "T-29"
+      ],
+      "needsRevalidation": false,
+      "detail": null,
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:57.0405554+00:00"
+    },
+    {
+      "id": "T-25",
+      "name": "实测进程默认CpuSet与线程CpuSet组合语义并补单测",
+      "ownerStep": 15,
+      "status": "Completed",
+      "priority": "P0",
+      "dependsOnTaskIds": [],
+      "clearedDependentTaskIds": [],
+      "needsRevalidation": false,
+      "detail": null,
+      "reason": "v2.0 重排：由 T-20~T-42 覆盖（见 PLAN v2.0 §2.5）",
+      "removedAt": "2026-11-11T08:38:57.2157656+00:00"
+    }
+  ],
+  "projectContextObligations": [],
+  "risks": [
+    {
+      "id": "R-001",
+      "content": "P0-1 __EnumCpuSetProcessorsEx 用 sizeof(SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX) 作为最小 Size 门槛；实机 RelationProcessorCore 记录 Size=48/44 远小于 80/76，导致枚举首条即 break，结果恒为 0 条。",
+      "recordedAt": "2026-11-05T10:09:55.1814221+00:00"
+    },
+    {
+      "id": "R-003",
+      "content": "P0-3 GetSystemCpuSetInformation 的 Process 参数只影响 ALLOCATED_TO_TARGET_PROCESS 标志，不影响返回集合。PR 用进程亲和性裁剪记录数，进程被限制时结果缺失。",
+      "recordedAt": "2026-11-05T10:09:55.5452212+00:00"
+    },
+    {
+      "id": "R-004",
+      "content": "P0-4 亲和性(CpuSet 维度)与 CpuSet 分配是正交的两个调度维度；方案 B 保留亲和性模拟，接受维度错位、权限门槛差异与全进程收窄副作用。",
+      "recordedAt": "2026-11-05T10:09:55.7287926+00:00"
+    },
+    {
+      "id": "R-005",
+      "content": "版本守卫错误：5 个 API 在 10.0.10240 的 kernel32/kernelbase 均已导出，PR 写 __WindowsNT10_14393 / 16299。",
+      "recordedAt": "2026-11-05T10:09:55.9164111+00:00"
+    },
+    {
+      "id": "R-006",
+      "content": "AllFlags 硬编码 SYSTEM_CPU_SET_INFORMATION_ALLOCATED；实机 32 个 CpuSet 上 ALLOCATED=0、PARKED=25，标志与实机不符。",
+      "recordedAt": "2026-11-05T10:09:56.0964602+00:00"
+    },
+    {
+      "id": "R-008",
+      "content": "单元测试把错误语义固化为期望值（如 popcount 断言、数量一致性），并缺少 (NULL,0) 清除、Process 参数、CoreIndex/SMT 归并用例。",
+      "recordedAt": "2026-11-05T10:09:56.4590584+00:00"
+    },
+    {
+      "id": "R-009",
+      "content": "命名与风格不合规：__ 前缀用于常量、匿名 namespace、__PFN_* 类型、SAL 用 _Out_writes_bytes_ 而非 _Out_writes_to_、filters 缩进错误、ThunksList 条目超长且缺 * 前缀。",
+      "recordedAt": "2026-11-05T10:09:56.640863+00:00"
+    },
+    {
+      "id": "R-010",
+      "content": "P0-2(修正版) 原生 Get*CpuSets(h,NULL,0,&n)：集合为空 -> TRUE+n=0；集合非空 -> FALSE+ERROR_INSUFFICIENT_BUFFER(122)+n=所需数。PR fallback 在 _puCpuSetIds==nullptr 时无条件 return TRUE，与原生不一致。原生 Set*(ids,0)（非空指针+count0）是合法清除，ret=TRUE；PR 返回 ERROR_INVALID_PARAMETER。",
+      "recordedAt": "2026-11-05T10:23:00.4640415+00:00"
+    },
+    {
+      "id": "R-011",
+      "content": "P0-5(新) 非法 CpuSet Id 原生返回 ERROR_INVALID_CPU_SET=813（SDK 未定义宏，需 thunk 内自建常量）。PR 把它折成掩码位后落到 ERROR_NOT_SUPPORTED(50)，返回码不可区分。",
+      "recordedAt": "2026-11-05T10:23:00.6797147+00:00"
+    },
+    {
+      "id": "R-013",
+      "content": "系统调用已自带掩码校验（实测）：SetProcessAffinityMask/SetThreadAffinityMask/SetThreadGroupAffinity 对越界位（>= dwNumberOfProcessors）与掩码 0 一律返回 FALSE + ERROR_INVALID_PARAMETER(87)。因此 fallback 无需自己枚举拓扑校验 Id 有效性；非法 Id 折算出的越界位会被系统调用拦下。但错误码是 87 而非原生 813，属可接受差异（87 = 参数非法，语义方向正确），需在 Specs/ThunksList 中声明。kErrorInvalidCpuSet 常量实际不会返回，应从设计中移除或仅保留作文档说明。",
+      "recordedAt": "2026-11-05T11:49:08.4557411+00:00"
+    },
+    {
+      "id": "R-014",
+      "content": "PR 工作区残留调试代码：src/YY.Depends.Analyzer/YY.Depends.Analyzer.cpp 的 wmain 被替换为 CpuSet 探针代码，删除了原有的命名管道调试逻辑。该文件不在 PR 提交 b920d2f 中，是未提交的工作区改动。已用 git checkout 还原。",
+      "recordedAt": "2026-11-05T12:02:02.4490002+00:00"
+    },
+    {
+      "id": "R-015",
+      "content": "R-012 结论作废（守卫包含关系分析错误）。__DEFINE_THUNK 的声明与实现共用同一 #if 守卫，二者互补：Target < 6_1 时提供 fallback 实现，Target >= 6_1 时最低系统即 Win7/2008R2，API 由系统真实提供且不会生成真实静态导入。故不存在真空区间，TryGetKernel32Proc 的动态解析既冗余又是 P0 功能缺陷：GetProcAddress 只能看到 kernel32 的真实导出，看不到 YY-Thunks 提供的 fallback 实现。Target < 6_1（XP/2003/Vista/2008）时 GetLogicalProcessorInformationEx / GetThreadGroupAffinity / SetThreadGroupAffinity 的 thunk 本已可用，却被误判为不支持，导致 GetThreadSelectedCpuSets、SetThreadSelectedCpuSets 在 XP~2008 恒返回 ERROR_CALL_NOT_IMPLEMENTED、GetSystemCpuSetInformation 在 XP 退化为 GetSystemInfo。修复：删除 TryGetKernel32Proc 与 3 个 PFN_ 别名，4 处调用改为直接 ::调用，与仓库既有先例（localization.hpp:2285 ::GetThreadPreferredUILanguages、winrt-string.hpp:195 ::WindowsCreateString）一致。",
+      "recordedAt": "2026-11-06T07:47:03.4853035+00:00"
+    },
+    {
+      "id": "R-017",
+      "content": "R-016 处置：用户裁泱本轮不修。internal::BitsCount 的 |__popcnt 指令集依赖属既有问题（PR 父提交中 sysinfo.hpp:673 已在用），不作为本 PR 范围。已记录到 ARCHITECTURE.md TD-013 与 Specs 已知风险；建议后续单独开 issue 评估 CPUID 分派方案。",
+      "recordedAt": "2026-11-06T09:18:30.1147127+00:00"
+    },
+    {
+      "id": "R-018",
+      "content": "可链接性测试（obj模式可链接性 / lib模式可链接性）在本地失败，符合预期：根因是 src/objs 与 Lib 目录下的预生成产物（YY_Thunks_for_*.obj / .lib）在当前工作区不存在（.gitignore 第 356 行忽略 /objs，需先跑 src/Build.cmd 生成）。该失败与 CpuSet 改动无关，已由用户确认由 CI 完整验证。本地验证以 CpuSet 专项 57/57 通过为判据。",
+      "recordedAt": "2026-11-06T09:24:25.2671839+00:00"
+    },
+    {
+      "id": "R-002",
+      "content": "v1.11 修复了跨 CPU 体系的地址错算：CpuSetDefaultRecord 曾是 YY_ThunksSharedData 成员，32 位进程打开 64 位进程映射时会用自身布局算错地址。现改为共享映射固定偏移 0x1000，跨位数访问明确返回 ERROR_CALL_NOT_IMPLEMENTED(120)（KAFFINITY 宽度与记录宽度均不同，无法等价表达）。",
+      "recordedAt": "2026-11-12T02:17:26.0709566+00:00"
+    }
+  ],
+  "pendingQuestions": [],
+  "blockingItems": [],
+  "todos": [],
+  "nextAction": "完成适用 Gate 并验证交付状态。",
+  "migration": {
+    "status": "not-migrated",
+    "sourceStatusMarkdownFile": null,
+    "confidence": null,
+    "notes": []
+  },
+  "replans": [
+    {
+      "fromStep": 14,
+      "affectedSteps": [
+        14,
+        15,
+        16
+      ],
+      "affectedDocuments": [
+        "specs/SPEC.md",
+        "plan/PLAN.md",
+        "testing/TESTCASE.md"
+      ],
+      "affectedTasks": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-05",
+        "T-06",
+        "T-07",
+        "T-08",
+        "T-09",
+        "T-10",
+        "T-18"
+      ],
+      "resetGates": [
+        "G3"
+      ],
+      "reason": "R-015：删除 TryGetKernel32Proc 动态解析，改为直接 ::调用。这是 P0 功能缺陷修复（XP~2008 上 GetThreadSelectedCpuSets/SetThreadSelectedCpuSets 误判不支持），需重跑实现与验证闭环。",
+      "recordedAt": "2026-11-06T07:47:09.0370146+00:00"
+    },
+    {
+      "fromStep": 14,
+      "affectedSteps": [
+        14,
+        15,
+        16
+      ],
+      "affectedDocuments": [
+        "specs/SPEC.md",
+        "testing/TESTPLAN.md",
+        "testing/TESTCASE.md"
+      ],
+      "affectedTasks": [
+        "T-01"
+      ],
+      "resetGates": [
+        "G3"
+      ],
+      "reason": "R-016：修复 internal::BitsCount 的 popcnt(SSE4.2) 指令集依赖，避免老 CPU (P4/Athlon XP/Core 2) 上 #UD。需重跑实现与验证闭环。",
+      "recordedAt": "2026-11-06T09:06:02.9911218+00:00"
+    },
+    {
+      "fromStep": 4,
+      "affectedSteps": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "affectedDocuments": [
+        "docs/features/cpuset-thunk/specs/SPEC.md",
+        "docs/features/cpuset-thunk/architecture/ARCH.md",
+        "docs/features/cpuset-thunk/plan/PLAN.md",
+        "docs/features/cpuset-thunk/testing/TESTPLAN.md",
+        "docs/features/cpuset-thunk/testing/TESTCASE.md"
+      ],
+      "affectedTasks": [],
+      "resetGates": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "reason": "架构级方案变更：SetProcessDefaultCpuSets 改为纯状态记录（YY_ThunksSharedData）+ DLL_THREAD_ATTACH 延迟应用；SetThreadSelectedCpuSets 直接映射 SetThreadGroupAffinity；不再篡改进程亲和性；支持多处理器组与跨进程。",
+      "recordedAt": "2026-11-09T09:24:51.152161+00:00"
+    },
+    {
+      "fromStep": 14,
+      "affectedSteps": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "affectedDocuments": [
+        "specs/SPEC.md",
+        "architecture/ARCH.md",
+        "plan/PLAN.md",
+        "ARCHITECTURE.md",
+        "testing/TESTPLAN.md",
+        "testing/TESTCASE.md",
+        "ThunksList.md"
+      ],
+      "affectedTasks": [
+        "T-20",
+        "T-22",
+        "T-24",
+        "T-25",
+        "T-29",
+        "T-30",
+        "T-32",
+        "T-33",
+        "T-34",
+        "T-35",
+        "T-36",
+        "T-37",
+        "T-38",
+        "T-39",
+        "T-40"
+      ],
+      "resetGates": [],
+      "reason": "跨架构访问改为读写都拒绝并删除固定绝对偏移；GetSystemCpuSetInformation/ValidCpuSetMask 支持多组；修正 GetThreadSelectedCpuSets 未设置判据与三个实现缺陷（映射泄漏、Id 位宽、越界 Id 误报错）",
+      "recordedAt": "2026-11-18T03:12:04.3287614+00:00"
+    },
+    {
+      "fromStep": 14,
+      "affectedSteps": [
+        14
+      ],
+      "affectedDocuments": [
+        "docs/features/cpuset-thunk/specs/SPEC.md",
+        "ThunksList.md",
+        "ARCHITECTURE.md"
+      ],
+      "affectedTasks": [
+        "T-43",
+        "T-24"
+      ],
+      "resetGates": [],
+      "reason": "ValidCpuSetMask 内部按组号缓存处理器数量（64 组上限），撤销 TryGroupMaskFromCpuSetIds 的记忆化；kMaxProcessorGroupCount 提为具名常量；删除匿名 namespace 改用 static；补齐跨组校验",
+      "recordedAt": "2026-11-18T07:33:31.3200585+00:00"
+    }
+  ],
+  "updatedAt": "2026-11-18T12:44:44.6375944+00:00"
+}
