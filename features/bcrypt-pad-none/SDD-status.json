@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0",
+  "feature": "bcrypt-pad-none",
+  "featureDirectory": "E:\\YY\\YY-Thunks\\wiki\\features\\bcrypt-pad-none",
+  "statusMarkdownFile": "SDD-status.md",
+  "riskLevel": "L2",
+  "riskRationale": "",
+  "workflowStateName": "Validating",
+  "blockReason": null,
+  "enabledSteps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    14,
+    15,
+    16,
+    18,
+    19
+  ],
+  "steps": {
+    "1": "completed",
+    "2": "completed",
+    "3": "completed",
+    "4": "completed",
+    "5": "completed",
+    "7": "completed",
+    "8": "completed",
+    "9": "completed",
+    "10": "completed",
+    "14": "completed",
+    "15": "completed",
+    "16": "completed",
+    "18": "completed",
+    "19": "completed"
+  },
+  "skippedSteps": {},
+  "revalidationRequiredSteps": [],
+  "gates": {
+    "G1": "passed",
+    "G2": "not-applicable",
+    "G3": "pending"
+  },
+  "evidence": [
+    {
+      "type": "review",
+      "result": "passed",
+      "detail": "实现审查：可由控制器继续调度，无必须修复项；3 条建议改进已全部落地（私钥 BLOB 清零、flags=0x6 冲突、TryGetRsaKeyBitLength 失败语义），测试缺口 TC-028~TC-031 已补齐",
+      "recordedAt": "2026-12-21T05:01:05.5866509+00:00"
+    },
+    {
+      "type": "build",
+      "result": "passed",
+      "detail": "x64 Release / x86 Release / x86 Debug 解决方案构建全部成功（EXIT=0），测试重构后无编译或链接错误",
+      "recordedAt": "2026-12-21T06:03:40.2521584+00:00"
+    },
+    {
+      "type": "test",
+      "result": "passed",
+      "detail": "x64 Release PAD_NONE 相关 39 项全部通过（含新增固定密钥 KAT 用例）；x86 Release 37 项全部通过；x64 Release 全量 358 项中 356 通过，仅剩 2 项既有环境失败（obj/lib 模式可链接性，缺 objs 产物与 LibMaker.exe）；x86 Debug 测试宿主加载失败为既有环境限制（ASan Debug 程序集，改动前同样失败）",
+      "recordedAt": "2026-12-21T06:03:40.40176+00:00"
+    },
+    {
+      "type": "analysis",
+      "result": "passed",
+      "detail": "MSBuild /p:RunCodeAnalysis=true /p:EnableCppCoreCheck=true 执行成功（EXIT=0），无新增高置信度安全告警；bcrypt.UnitTest.cpp 仅 3 条 C6387「可空参数传 nullptr」提示，与既有测试文件同类，属分析器缺 SAL 的误报",
+      "recordedAt": "2026-12-21T06:03:40.5504118+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "type": "review",
+      "path": "wiki/features/bcrypt-pad-none/review/REVIEW-IMPLEMENTATION-2026-12-21-12-58-52.md",
+      "version": "v1.0",
+      "recordedAt": "2026-12-21T05:01:05.0242258+00:00"
+    },
+    {
+      "type": "wiki",
+      "path": "ThunksList.md",
+      "version": null,
+      "recordedAt": "2026-12-21T05:01:05.1632162+00:00"
+    },
+    {
+      "type": "architecture-overview",
+      "path": "ARCHITECTURE.md",
+      "version": null,
+      "recordedAt": "2026-12-21T05:01:05.3048192+00:00"
+    },
+    {
+      "type": "prd",
+      "path": "wiki/features/bcrypt-pad-none/prd/PRD.md",
+      "version": "v1.1",
+      "recordedAt": "2026-12-21T06:01:33.4773397+00:00"
+    },
+    {
+      "type": "spec",
+      "path": "wiki/features/bcrypt-pad-none/specs/SPEC.md",
+      "version": "v1.4",
+      "recordedAt": "2026-12-21T06:01:33.6297782+00:00"
+    },
+    {
+      "type": "test-plan",
+      "path": "wiki/features/bcrypt-pad-none/testing/TESTPLAN.md",
+      "version": "v1.4",
+      "recordedAt": "2026-12-21T06:01:33.776042+00:00"
+    },
+    {
+      "type": "plan",
+      "path": "wiki/features/bcrypt-pad-none/plan/PLAN.md",
+      "version": "v1.1",
+      "recordedAt": "2026-12-21T06:01:33.9223652+00:00"
+    },
+    {
+      "type": "implementation",
+      "path": "src/YY-Thunks.UnitTest/bcrypt.UnitTest.cpp",
+      "version": null,
+      "recordedAt": "2026-12-21T06:01:34.0689131+00:00"
+    },
+    {
+      "type": "contributing",
+      "path": "CONTRIBUTING.md",
+      "version": null,
+      "recordedAt": "2026-12-21T06:03:57.9143562+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "实现 RsaModPow 大数模幂内核",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "已在 bcrypt.hpp 匿名命名空间 static 实现 RsaModPow + 7 个内部辅助（Montgomery CIOS/阶梯/条件交换/字节序转换）；独立对拍探针验证 512/1024/2048/4096 位公/私钥模幂与原生 CNG 逐字节一致；x64 Release 解决方案构建通过",
+      "updatedAt": "2026-12-21T03:50:01.7910749+00:00"
+    },
+    {
+      "id": "T2",
+      "name": "实现密钥材料导出辅助",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T1"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "bcrypt.hpp 新增 RsaKeyMaterial/GetRsaPrivateBlobSize/ExportRsaPublicKeyMaterial/ExportRsaPrivateKeyMaterial（匿名命名空间 static）；对拍探针验证 512/1024/2048/4096 位 CryptoAPI 密钥导出的 n/e 与 n/d 喂给 RsaModPow 后与原生 CNG 逐字节一致，公钥句柄导私钥正确返回 STATUS_INVALID_PARAMETER",
+      "updatedAt": "2026-12-21T03:55:34.4588801+00:00"
+    },
+    {
+      "id": "T3",
+      "name": "改造 BCryptKeyPair::Encrypt 的 PAD_NONE 分支",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T1",
+        "T2"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "EncryptPadNone 按实测矩阵实现；与原生 CNG 1024/2048 全矩阵对拍仅剩 OAEP 有意差异（STATUS_NOT_SUPPORTED）",
+      "updatedAt": "2026-12-21T04:09:31.5414202+00:00"
+    },
+    {
+      "id": "T4",
+      "name": "改造 BCryptKeyPair::Decrypt 的 PAD_NONE 分支",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T1",
+        "T2"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "DecryptPadNone 仅私钥可用、pcb 先写 0、输出不足 INVALID_PARAMETER；对拍全绿",
+      "updatedAt": "2026-12-21T04:09:31.8239443+00:00"
+    },
+    {
+      "id": "T5",
+      "name": "补齐 BCryptEncrypt/Decrypt PAD_NONE 单元测试",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T3",
+        "T4"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "PAD_NONE 用例并入 BCryptEncrypt/BCryptDecrypt/BCryptImportKeyPair；改为固定密钥+KAT 预期值，移除原生对拍；39 项相关用例与全量 358 项均通过（仅 2 项既有环境失败）",
+      "updatedAt": "2026-12-21T06:01:39.8492845+00:00"
+    },
+    {
+      "id": "T6",
+      "name": "端到端文档向量验证",
+      "ownerStep": 14,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T3",
+        "T4"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "BCryptPadNone文档向量 用例通过（含 PEM 公钥导入、PKCS#1 type-1 去填充、AES-128-CBC 解密）",
+      "updatedAt": "2026-12-21T04:32:31.455834+00:00"
+    },
+    {
+      "id": "T7",
+      "name": "构建与静态分析闭环",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T5",
+        "T6"
+      ],
+      "priority": "P0",
+      "needsRevalidation": false,
+      "detail": "x86/x64 Debug/Release 构建通过；代码分析无新增高置信度安全告警",
+      "updatedAt": "2026-12-21T04:39:48.5446259+00:00"
+    },
+    {
+      "id": "T8",
+      "name": "性能验证",
+      "ownerStep": 15,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T5"
+      ],
+      "priority": "P1",
+      "needsRevalidation": false,
+      "detail": "Release x64 实测：公钥 2 ms、私钥 97 ms，均低于 TESTPLAN 宽松上限；已写入 SPEC ADR-104 与 ARCHITECTURE NFR",
+      "updatedAt": "2026-12-21T04:39:48.9667233+00:00"
+    },
+    {
+      "id": "T9",
+      "name": "项目级文档收口",
+      "ownerStep": 18,
+      "status": "Completed",
+      "dependsOnTaskIds": [
+        "T7"
+      ],
+      "priority": "P1",
+      "needsRevalidation": false,
+      "detail": "ARCHITECTURE.md 置信度与性能行收口完成、CONTRIBUTING.md 规范补充完成，PC-001/PC-002 已 Confirmed",
+      "updatedAt": "2026-12-21T05:01:23.2198254+00:00"
+    }
+  ],
+  "projectContextObligations": [
+    {
+      "id": "PC-001",
+      "type": "architecture-overview",
+      "lifecycle": "Confirmed",
+      "path": "ARCHITECTURE.md",
+      "sourceStep": 14,
+      "reason": "TD-016 已随 PAD_NONE 实现落地（Montgomery 模幂 + 位长补齐 + 审查通过），NFR 性能按实测修正；TD-017 属环境限制保留 \uD83D\uDFE1 并记录 CI 验证路径",
+      "relatedFeature": "bcrypt-pad-none",
+      "relatedDocument": "wiki/features/bcrypt-pad-none/specs/SPEC.md",
+      "reviewAt": null,
+      "recordedAt": "2026-12-18T11:07:04.5269778+00:00",
+      "resolvedAt": "2026-12-21T05:01:14.6524838+00:00"
+    },
+    {
+      "id": "PC-002",
+      "type": "contributing",
+      "lifecycle": "Confirmed",
+      "path": "CONTRIBUTING.md",
+      "sourceStep": 14,
+      "reason": "新增的两条测试规范（多 thunk 守卫、const auto 向量）已随本次实现验证并写入 CONTRIBUTING.md §5",
+      "relatedFeature": "bcrypt-pad-none",
+      "relatedDocument": "wiki/features/bcrypt-pad-none/testing/TESTPLAN.md",
+      "reviewAt": null,
+      "recordedAt": "2026-12-18T11:07:04.6706942+00:00",
+      "resolvedAt": "2026-12-21T05:01:18.7344268+00:00"
+    }
+  ],
+  "risks": [],
+  "pendingQuestions": [],
+  "blockingItems": [],
+  "todos": [],
+  "nextAction": "完成适用 Gate 并验证交付状态。",
+  "migration": {
+    "status": "not-migrated",
+    "sourceStatusMarkdownFile": null,
+    "confidence": null,
+    "notes": []
+  },
+  "replans": [
+    {
+      "fromStep": 14,
+      "affectedSteps": [
+        14,
+        15
+      ],
+      "affectedDocuments": [
+        "testing/TESTPLAN.md",
+        "specs/SPEC.md"
+      ],
+      "affectedTasks": [
+        "T5"
+      ],
+      "resetGates": [
+        "G3"
+      ],
+      "reason": "按用户反馈调整 PAD_NONE 单元测试：合并进既有 BCryptEncrypt/BCryptDecrypt 测试类，并改为固定密钥预期值验证，去除运行时原生对拍",
+      "recordedAt": "2026-12-21T05:55:03.9984403+00:00"
+    }
+  ],
+  "updatedAt": "2026-12-21T06:04:01.9688427+00:00"
+}
